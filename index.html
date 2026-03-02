@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>🧮 Sulav Math API</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+.box {
+    background: rgba(0,0,0,0.65);
+    padding: 30px;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 430px;
+    box-shadow: 0 0 35px rgba(0,255,255,0.35);
+}
+h1 { text-align: center; color:#00fff0; }
+.endpoint {
+    background:#111;
+    padding:10px;
+    border-radius:8px;
+    text-align:center;
+    color:#00ff99;
+    font-size:14px;
+    margin-bottom:15px;
+}
+input {
+    width:100%;
+    padding:12px;
+    border-radius:8px;
+    border:none;
+    font-size:16px;
+    text-align:center;
+}
+button {
+    width:100%;
+    margin-top:12px;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#00fff0;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+.result {
+    margin-top:20px;
+    text-align:center;
+    display:none;
+}
+.answer-title { color:#ffd700; }
+.answer { font-size:36px; color:#00ff99; font-weight:bold; }
+.dev { color:#00bfff; font-size:13px; }
+.dm { color:#ff7f7f; font-size:13px; }
+.channel { color:#00ffcc; font-size:13px; }
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h1>🧮 Sulav Math API</h1>
+
+    <div class="endpoint">
+        Website Input OR URL Input<br>
+        <b>/math=10+9</b>
+    </div>
+
+    <input id="expr" placeholder="Enter math like: (10+5)×6">
+
+    <button onclick="calculate()">Calculate</button>
+
+    <div class="result" id="resultBox">
+        <div class="answer-title">The Answer</div>
+        <div class="answer" id="answer">--</div>
+        <div class="dev">The developer is @sulav_don1</div>
+        <div class="dm">If any problem DM me</div>
+        <div class="channel">My main channel @sulav_don2</div>
+    </div>
+</div>
+
+<script>
+function calculate() {
+    const expr = document.getElementById("expr").value;
+    if (!expr) return;
+
+    fetch(`/api/math?q=${encodeURIComponent(expr)}`)
+        .then(r => r.json())
+        .then(d => {
+            document.getElementById("resultBox").style.display = "block";
+            document.getElementById("answer").innerText =
+                d.answer !== undefined ? d.answer : "Error";
+        });
+}
+</script>
+
+</body>
+</html>
